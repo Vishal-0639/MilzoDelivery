@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Loader } from '../components/Loader';
+import { PasswordInput } from '../components/PasswordInput';
 import { Milk, Mail, Lock, AlertCircle } from 'lucide-react';
 
 export const Login: React.FC = () => {
@@ -96,18 +97,21 @@ export const Login: React.FC = () => {
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                 Password
               </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
-                  <Lock size={18} />
-                </div>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-800 transition-all text-slate-800 dark:text-white"
-                  required
-                />
+              <PasswordInput
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-800 transition-all text-slate-800 dark:text-white py-3 rounded-2xl"
+                required
+                leadingIcon={<Lock size={18} />}
+              />
+              <div className="flex justify-end mt-2">
+                <Link 
+                  to="/forgot-password" 
+                  className="text-xs font-semibold text-brand-500 hover:text-brand-600 transition-colors"
+                >
+                  Forgot Password?
+                </Link>
               </div>
             </div>
 

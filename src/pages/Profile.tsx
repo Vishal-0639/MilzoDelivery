@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../lib/api';
 import { Loader } from '../components/Loader';
+import { PasswordInput } from '../components/PasswordInput';
 import { DEFAULT_ZONES } from '../lib/mockData';
 import { 
   User, 
@@ -648,12 +649,11 @@ export const Profile: React.FC = () => {
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                   New Password
                 </label>
-                <input
-                  type="password"
+                <PasswordInput
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-750 bg-slate-50 dark:bg-slate-850 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-white"
+                  className="py-2.5 rounded-xl border border-slate-200 dark:border-slate-750 bg-slate-50 dark:bg-slate-850 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-white"
                   required
                 />
               </div>
@@ -662,12 +662,11 @@ export const Profile: React.FC = () => {
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                   Confirm Password
                 </label>
-                <input
-                  type="password"
+                <PasswordInput
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-750 bg-slate-50 dark:bg-slate-850 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-white"
+                  className="py-2.5 rounded-xl border border-slate-200 dark:border-slate-750 bg-slate-50 dark:bg-slate-850 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-white"
                   required
                 />
               </div>
